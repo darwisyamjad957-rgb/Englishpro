@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Quiz World</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: #f0f5ff;
+  color: #25304b;
+}
+
+header {
+  background: linear-gradient(135deg, #7456f5, #a35cf4);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 0;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 22px;
+  box-shadow: 0 6px 25px #25304b12;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+select, button {
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #e3e7f3;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  background: white;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.97);
+}
+
+.primary {
+  background: #7456f5;
+  color: white;
+}
+
+.secondary {
+  background: #e9e5ff;
+  color: #6245d9;
+}
+
+.green {
+  background: #16b887;
+  color: white;
+}
+
+.orange {
+  background: #ffb547;
+  color: #533400;
+}
+
+.full {
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.progress {
+  height: 12px;
+  background: #e9eaf5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #16b887, #65d9b0);
+  transition: width 0.3s;
+}
+
+.question {
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin: 25px 0;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  text-align: left;
+  background: #f4f6ff;
+  color: #25304b;
+  border: 2px solid #e5e8f5;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 17px;
+}
+
+.option.correct {
+  background: #d9f9e9;
+  border-color: #16b887;
+}
+
+.option.wrong {
+  background: #ffe1e1;
+  border-color: #ef6464;
+}
+
+.option:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.feedback {
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+.feedback.good {
+  background: #d9f9e9;
+  color: #087d55;
+}
+
+.feedback.bad {
+  background: #ffe1e1;
+  color: #b52f2f;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  flex: 1;
+  min-width: 130px;
+}
+
+.big-score {
+  font-size: 55px;
+  text-align: center;
+  color: #7456f5;
+  font-weight: bold;
+}
+
+.center {
+  text-align: center;
+}
+
+.small {
+  color: #777f97;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #9299ad;
+  padding: 25px;
+}
+
+@media(max-width: 500px) {
+  header h1 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .question {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌈 English Quiz World</h1>
+  <p>Learn English, Have Fun! 🎉</p>
+</header>
+
+<div class="container">
+
+  <!-- HOME PAGE -->
+  <section id="home" class="card">
+    <h2>🎮 Let's Play English!</h2>
+    <p>Choose your school year and start learning English.</p>
+
+    <label for="grade">Choose Your Grade</label>
+    <select id="grade">
+      <option value="1">Grade 1 (Darjah 1)</option>
+      <option value="2">Grade 2 (Darjah 2)</option>
+      <option value="3">Grade 3 (Darjah 3)</option>
+      <option value="4">Grade 4 (Darjah 4)</option>
+      <option value="5">Grade 5 (Darjah 5)</option>
+      <option value="6">Grade 6 (Darjah 6)</option>
+    </select>
+
+    <button class="primary full" onclick="startQuiz()">
+      🚀 Start Quiz
+    </button>
+
+    <div id="saved" class="small center" style="margin-top:18px"></div>
+
+    <button class="secondary full" style="margin-top:15px"
+      onclick="showHistory()">
+      🏆 My Quiz Records
+    </button>
+  </section>
+
+  <!-- QUIZ PAGE -->
+  <section id="quiz" class="card hidden">
+
+    <div class="info">
+      <span id="gradeInfo">Grade 1</span>
+      <span id="questionInfo">Question 1 / 10</span>
+      <span id="scoreInfo">⭐ 0</span>
+    </div>
+
+    <div class="progress">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <div id="category" class="small"></div>
+    <div id="question" class="question"></div>
+    <div id="options" class="options"></div>
+    <div id="feedback" class="feedback hidden"></div>
+
+    <div class="actions">
+      <button id="nextBtn" class="primary hidden"
+        onclick="nextQuestion()">Next ➜</button>
+
+      <button class="secondary"
+        onclick="stopQuiz()">⏸ Stop / Exit</button>
+    </div>
+
+  </section>
+
+  <!-- BREAK PAGE -->
+  <section id="breakPage" class="card hidden center">
+    <h2>🎉 Great Job!</h2>
+    <p>You have completed 10 questions!</p>
+    <div id="breakScore" class="big-score"></div>
+    <p id="breakMessage"></p>
+
+    <button class="green full" onclick="continueQuiz()">
+      ▶ Continue Quiz
+    </button>
+
+    <button class="secondary full" style="margin-top:12px"
+      onclick="finishQuiz()">
+      🏁 Finish for Now
+    </button>
+  </section>
+
+  <!-- RESULT PAGE -->
+  <section id="result" class="card hidden center">
+    <h2>🏆 Quiz Completed!</h2>
+    <div id="finalScore" class="big-score"></div>
+    <h3 id="resultMessage"></h3>
+    <p id="resultDetails"></p>
+
+    <button class="primary full" onclick="startQuiz()">
+      🔄 Play Again
+    </button>
+
+    <button class="secondary full" style="margin-top:12px"
+      onclick="goHome()">
+      🏠 Home
+    </button>
+  </section>
+
+  <!-- HISTORY PAGE -->
+  <section id="history" class="card hidden">
+    <h2>🏆 My Quiz Records</h2>
+    <div id="historyList"></div>
+
+    <button class="secondary full" onclick="goHome()">
+      🏠 Back to Home
+    </button>
+
+    <button class="orange full" style="margin-top:12px"
+      onclick="clearHistory()">
+      🗑 Clear Records
+    </button>
+  </section>
+
+</div>
+
+<footer>
+  English Quiz World © 2026 | Keep Learning! 🌟
+</footer>
+
+<script>
+
+// ==================================================
+// QUESTION BANK
+// Each grade has 20 questions.
+// Add more questions inside the relevant grade array.
+// ==================================================
+
+const questions = {
+
+1: [
+["Vocabulary","Which animal says 'meow'?","Cat","Dog","Cow","Duck",0],
+["Vocabulary","What colour is the sky on a sunny day?","Green","Blue","Pink","Black",1],
+["Vocabulary","Which one is a fruit?","Chair","Apple","Book","Pencil",1],
+["Grammar","Choose the correct word: I ___ a boy.","am","is","are","be",0],
+["Vocabulary","What do we use to write?","Spoon","Pencil","Plate","Cup",1],
+["Spelling","Which word is spelled correctly?","Apel","Apple","Aple","Appel",1],
+["Vocabulary","How many legs does a cat have?","Two","Three","Four","Five",2],
+["Grammar","She ___ my friend.","am","are","is","be",2],
+["Vocabulary","Which animal can fly?","Fish","Bird","Cat","Cow",1],
+["Sentence","Choose the correct sentence.","I is happy.","I am happy.","I are happy.","I be happy.",1],
+["Vocabulary","What do we wear on our feet?","Shoes","Hat","Shirt","Gloves",0],
+["Grammar","This is ___ orange.","a","an","the a","is",1],
+["Vocabulary","Which one is a number?","Happy","Seven","Yellow","Run",1],
+["Spelling","Choose the correct spelling.","Banan","Banana","Bannana","Banena",1],
+["Vocabulary","What do we drink when thirsty?","Water","Stone","Paper","Sand",0],
+["Grammar","They ___ playing.","is","am","are","be",2],
+["Vocabulary","Which one is a school item?","Pencil","Tiger","Banana","Car",0],
+["Grammar","I have ___ eyes.","two","one","three","four",0],
+["Vocabulary","What is the opposite of big?","Tall","Small","Long","Fast",1],
+["Sentence","Complete: Good ___!","morning","banana","pencil","table",0]
+],
+
+2: [
+["Grammar","Choose the correct word: He ___ to school.","go","goes","going","gone",1],
+["Vocabulary","What is the opposite of hot?","Warm","Cold","Big","Fast",1],
+["Spelling","Choose the correct spelling.","Frend","Friend","Freind","Freand",1],
+["Grammar","We ___ happy today.","is","am","are","be",2],
+["Vocabulary","Which animal lives in water?","Fish","Lion","Horse","Chicken",0],
+["Grammar","I ___ two brothers.","has","have","having","had",1],
+["Vocabulary","What is the plural of cat?","Cates","Cats","Caties","Cat",1],
+["Sentence","Choose the correct sentence.","She like apples.","She likes apples.","She liking apples.","She are like apples.",1],
+["Vocabulary","Which one is a vegetable?","Mango","Carrot","Grape","Orange",1],
+["Grammar","Yesterday, I ___ football.","play","plays","played","playing",2],
+["Vocabulary","What do bees make?","Milk","Honey","Bread","Juice",1],
+["Grammar","The book is ___ the table.","on","in","at","underly",0],
+["Vocabulary","Which word means very happy?","Sad","Angry","Excited","Tired",2],
+["Spelling","Choose the correct spelling.","School","Skool","Scool","Scholl",0],
+["Grammar","There ___ five apples.","is","are","am","be",1],
+["Vocabulary","What is the opposite of fast?","Slow","Quick","Speedy","Rapid",0],
+["Grammar","She has ___ umbrella.","a","an","the a","is",1],
+["Vocabulary","Which one is a vehicle?","Bicycle","Pillow","Window","Bottle",0],
+["Sentence","Complete: My mother ___ cooking.","am","are","is","be",2],
+["Vocabulary","Which day comes after Monday?","Sunday","Tuesday","Friday","Saturday",1]
+],
+
+3: [
+["Grammar","Choose the correct word: They ___ watching TV.","is","am","are","be",2],
+["Vocabulary","What is the opposite of early?","Late","Fast","Soon","Quick",0],
+["Spelling","Choose the correct spelling.","Beautifull","Beautiful","Beutiful","Beautifal",1],
+["Grammar","She ___ her homework every day.","do","does","doing","done",1],
+["Vocabulary","Which word is a synonym of happy?","Glad","Angry","Sad","Tired",0],
+["Grammar","Yesterday, we ___ to the zoo.","go","goes","went","going",2],
+["Vocabulary","What is the plural of child?","Childs","Children","Childes","Childrens",1],
+["Grammar","This is ___ book.","me","my","I","mine's",1],
+["Vocabulary","Which animal is a mammal?","Shark","Dolphin","Crocodile","Frog",1],
+["Sentence","Choose the correct sentence.","He don't like milk.","He doesn't like milk.","He doesn't likes milk.","He not like milk.",1],
+["Grammar","I have lived here ___ 2020.","for","since","during","from",1],
+["Vocabulary","What is the opposite of difficult?","Hard","Easy","Heavy","Strong",1],
+["Grammar","There isn't ___ milk left.","some","any","many","few",1],
+["Spelling","Choose the correct spelling.","Because","Becaus","Becouse","Beacause",0],
+["Vocabulary","Which word is an adjective?","Quickly","Beautiful","Run","Happily",1],
+["Grammar","If it rains, we ___ stay inside.","will","would","did","are",0],
+["Vocabulary","What is a person who teaches called?","Doctor","Teacher","Farmer","Pilot",1],
+["Grammar","She is taller ___ her brother.","as","than","then","from",1],
+["Vocabulary","Which is a synonym of begin?","Finish","Start","Stop","Close",1],
+["Sentence","Choose the correct question.","Where you live?","Where do you live?","Where does you live?","Where are you live?",1]
+],
+
+4: [
+["Grammar","Choose the correct word: I have ___ my lunch.","eat","eaten","ate","eating",1],
+["Vocabulary","What is the opposite of generous?","Kind","Selfish","Helpful","Friendly",1],
+["Grammar","She ___ in Kuala Lumpur since 2022.","lives","lived","has lived","living",2],
+["Spelling","Choose the correct spelling.","Environment","Enviroment","Envirenment","Environmant",0],
+["Vocabulary","What does 'enormous' mean?","Very small","Very large","Very short","Very weak",1],
+["Grammar","If I ___ rich, I would travel.","am","was","were","be",2],
+["Vocabulary","Which word is a noun?","Carefully","Happiness","Beautiful","Quickly",1],
+["Grammar","The cake ___ by my sister.","made","was made","makes","is making",1],
+["Vocabulary","What is the opposite of ancient?","Old","Modern","Historic","Past",1],
+["Sentence","Choose the correct sentence.","Neither of them are ready.","Neither of them is ready.","Neither them is ready.","Neither are them ready.",1],
+["Grammar","You ___ wear a helmet when cycling.","should","should to","shoulds","should wearing",0],
+["Vocabulary","A person who writes books is an ___.","author","actor","artist","athlete",0],
+["Grammar","The children ___ playing when it started raining.","was","were","is","has",1],
+["Spelling","Choose the correct spelling.","Necessary","Neccessary","Necesary","Necassary",0],
+["Vocabulary","What does 'fragile' mean?","Easily broken","Very heavy","Very loud","Very fast",0],
+["Grammar","This is the ___ movie I have ever seen.","good","better","best","well",2],
+["Vocabulary","Which word means to look carefully?","Glance","Observe","Ignore","Forget",1],
+["Grammar","He asked me where I ___.","live","lived","living","lives",1],
+["Vocabulary","What is a synonym of enormous?","Tiny","Huge","Narrow","Short",1],
+["Sentence","Choose the correct sentence.","She has went home.","She has gone home.","She have gone home.","She gone home.",1]
+],
+
+5: [
+["Grammar","Choose the correct word: By the time we arrived, the film ___.","starts","started","had started","has start",2],
+["Vocabulary","What does 'reluctant' mean?","Eager","Unwilling","Excited","Confident",1],
+["Grammar","Neither the teacher nor the students ___ late.","was","is","were","has",2],
+["Spelling","Choose the correct spelling.","Accomodation","Accommodation","Acommodation","Accommadation",1],
+["Vocabulary","What is the opposite of scarce?","Rare","Limited","Abundant","Few",2],
+["Grammar","If she had studied, she ___ the exam.","will pass","would pass","would have passed","passed",2],
+["Vocabulary","Which word means to make something better?","Improve","Destroy","Reduce","Prevent",0],
+["Grammar","The report ___ by tomorrow.","will complete","will be completed","will completed","completes",1],
+["Vocabulary","What does 'cautious' mean?","Careful","Careless","Angry","Brave",0],
+["Sentence","Choose the correct sentence.","Despite of the rain, we went out.","Despite the rain, we went out.","Although the rain, we went out.","Despite it was raining, we went out.",1],
+["Grammar","She is interested ___ learning French.","on","at","in","for",2],
+["Vocabulary","A person who studies the past is a ___.","historian","scientist","journalist","librarian",0],
+["Grammar","The number of students ___ increasing.","are","is","were","have",1],
+["Spelling","Choose the correct spelling.","Privilege","Privelege","Priviledge","Privillage",0],
+["Vocabulary","What does 'inevitable' mean?","Impossible","Unavoidable","Unlikely","Optional",1],
+["Grammar","He speaks as though he ___ everything.","knows","knew","know","has know",1],
+["Vocabulary","What is a synonym of significant?","Unimportant","Important","Ordinary","Minor",1],
+["Grammar","I wish I ___ more time to study.","have","had","will have","having",1],
+["Vocabulary","What does 'consequence' mean?","A result","A suggestion","A question","A reason",0],
+["Sentence","Choose the correct sentence.","The information are useful.","The information is useful.","The informations are useful.","The information were useful.",1]
+],
+
+6: [
+["Grammar","Choose the correct word: By next year, I ___ here for five years.","will work","will have worked","worked","have worked",1],
+["Vocabulary","What does 'meticulous' mean?","Careless","Very careful","Confused","Impatient",1],
+["Grammar","Had I known about the meeting, I ___ attended.","will have","would have","would","had",1],
+["Spelling","Choose the correct spelling.","Conscience","Concience","Consciense","Conscince",0],
+["Vocabulary","What does 'ambiguous' mean?","Clear","Having more than one meaning","Incorrect","Simple",1],
+["Grammar","Not only ___ late, but he also forgot his homework.","he was","was he","he is","is he",1],
+["Vocabulary","What is the opposite of optimistic?","Hopeful","Positive","Pessimistic","Confident",2],
+["Grammar","The committee ___ reached its decision.","have","has","are","were",1],
+["Vocabulary","What does 'diligent' mean?","Hardworking","Lazy","Forgetful","Careless",0],
+["Sentence","Choose the correct sentence.","Each of the students have a book.","Each of the students has a book.","Each students has a book.","Each student have a book.",1],
+["Grammar","I would rather you ___ tomorrow.","come","came","will come","coming",1],
+["Vocabulary","What does 'obsolete' mean?","Modern","No longer used","Expensive","Popular",1],
+["Grammar","The person ___ car was stolen reported it.","who","whom","whose","which",2],
+["Spelling","Choose the correct spelling.","Entrepreneur","Enterpreneur","Entreprenur","Entreprenuer",0],
+["Vocabulary","What does 'resilient' mean?","Able to recover quickly","Easily defeated","Very weak","Uncertain",0],
+["Grammar","Scarcely had we arrived ___ it began to rain.","than","when","then","while",1],
+["Vocabulary","What is a synonym of articulate?","Unable to speak","Expressing ideas clearly","Confused","Silent",1],
+["Grammar","If I were you, I ___ apologise.","will","would","shall","can",1],
+["Vocabulary","What does 'plausible' mean?","Believable","Impossible","Unusual","Unclear",0],
+["Sentence","Choose the correct sentence.","The news are surprising.","The news is surprising.","The news were surprise.","The news have surprised.",1]
+]
+
+};
+
+// ==================================================
+// QUIZ ENGINE
+// ==================================================
+
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let correctCount = 0;
+let answered = false;
+let selectedGrade = 1;
+let sessionCount = 0;
+let totalAnswered = 0;
+
+// Keep a full quiz available, divided into 10-question sessions.
+function startQuiz() {
+  selectedGrade = Number(document.getElementById("grade").value);
+
+  currentQuestions = [...questions[selectedGrade]]
+    .sort(() => Math.random() - 0.5);
+
+  currentIndex = 0;
+  score = 0;
+  correctCount = 0;
+  sessionCount = 0;
+  totalAnswered = 0;
+
+  showPage("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+
+  const q = currentQuestions[currentIndex];
+
+  document.getElementById("gradeInfo").textContent =
+    "Grade " + selectedGrade;
+
+  document.getElementById("questionInfo").textContent =
+    "Question " + (currentIndex + 1) + " / " + currentQuestions.length;
+
+  document.getElementById("scoreInfo").textContent = "⭐ " + score;
+
+  document.getElementById("progressBar").style.width =
+    (currentIndex / currentQuestions.length * 100) + "%";
+
+  document.getElementById("category").textContent =
+    "📚 " + q[0];
+
+  document.getElementById("question").textContent = q[1];
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  document.getElementById("feedback").className = "feedback hidden";
+  document.getElementById("nextBtn").classList.add("hidden");
+
+  for (let i = 2; i <= 5; i++) {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = String.fromCharCode(65 + i - 2) + ". " + q[i];
+
+    button.onclick = () => checkAnswer(i - 2, button);
+
+    options.appendChild(button);
+  }
+}
+
+function checkAnswer(choice, button) {
+  if (answered) return;
+
+  answered = true;
+
+  const q = currentQuestions[currentIndex];
+  const correctAnswer = q[6];
+
+  const buttons = document.querySelectorAll(".option");
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+
+    if (i === correctAnswer) {
+      btn.classList.add("correct");
+    }
+  });
+
+  const feedback = document.getElementById("feedback");
+
+  if (choice === correctAnswer) {
+    score += 10;
+    correctCount++;
+
+    feedback.textContent = "🌟 Correct! Excellent work! +10 points";
+    feedback.className = "feedback good";
+  } else {
+    button.classList.add("wrong");
+
+    feedback.textContent =
+      "❌ Not quite! The correct answer is: " +
+      q[correctAnswer + 2];
+
+    feedback.className = "feedback bad";
+  }
+
+  totalAnswered++;
+  sessionCount++;
+
+  document.getElementById("scoreInfo").textContent = "⭐ " + score;
+
+  document.getElementById("progressBar").style.width =
+    (totalAnswered / currentQuestions.length * 100) + "%";
+
+  document.getElementById("nextBtn").classList.remove("hidden");
+
+  if (totalAnswered === currentQuestions.length) {
+    document.getElementById("nextBtn").textContent = "See Results 🏆";
+  } else {
+    document.getElementById("nextBtn").textContent = "Next ➜";
+  }
+}
+
+function nextQuestion() {
+  if (!answered) return;
+
+  if (totalAnswered === currentQuestions.length) {
+    finishQuiz();
+    return;
+  }
+
+  // Stop after every 10 answered questions.
+  if (sessionCount === 10) {
+    document.getElementById("breakScore").textContent =
+      score + " points";
+
+    document.getElementById("breakMessage").textContent =
+      "You answered " + correctCount + " questions correctly so far.";
+
+    showPage("breakPage");
+    return;
+  }
+
+  currentIndex++;
+  renderQuestion();
+}
+
+function continueQuiz() {
+  sessionCount = 0;
+  currentIndex++;
+  showPage("quiz");
+  renderQuestion();
+}
+
+function stopQuiz() {
+  if (confirm("Stop this quiz and return to the home page?")) {
+    goHome();
+  }
+}
+
+function finishQuiz() {
+  saveRecord();
+
+  const percent = Math.round(
+    correctCount / totalAnswered * 100
+  );
+
+  document.getElementById("finalScore").textContent =
+    score + " / " + (totalAnswered * 10);
+
+  let message = "";
+
+  if (percent >= 90) {
+    message = "🌟 Excellent! You are an English Superstar!";
+  } else if (percent >= 70) {
+    message = "🎉 Great job! Keep practising!";
+  } else if (percent >= 50) {
+    message = "👏 Good effort! You are improving!";
+  } else {
+    message = "💪 Keep learning! You can do it!";
+  }
+
+  document.getElementById("resultMessage").textContent = message;
+
+  document.getElementById("resultDetails").textContent =
+    "Grade " + selectedGrade +
+    " | Correct: " + correctCount +
+    " | Incorrect: " + (totalAnswered - correctCount) +
+    " | Score: " + percent + "%";
+
+  showPage("result");
+}
+
+// ==================================================
+// RECORDS - saved in the browser
+// ==================================================
+
+function saveRecord() {
+  if (totalAnswered === 0) return;
+
+  const records = JSON.parse(
+    localStorage.getItem("englishQuizRecords") || "[]"
+  );
+
+  records.unshift({
+    grade: selectedGrade,
+    score: score,
+    correct: correctCount,
+    total: totalAnswered,
+    date: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem(
+    "englishQuizRecords",
+    JSON.stringify(records.slice(0, 50))
+  );
+}
+
+function showHistory() {
+  const records = JSON.parse(
+    localStorage.getItem("englishQuizRecords") || "[]"
+  );
+
+  const list = document.getElementById("historyList");
+
+  if (records.length === 0) {
+    list.innerHTML = "<p>No records yet. Start your first quiz!</p>";
+  } else {
+    list.innerHTML = records.map(record => `
+      <div style="padding:12px;background:#f4f6ff;border-radius:12px;margin-bottom:10px">
+        <strong>Grade ${record.grade}</strong> |
+        ${record.score} points |
+        ${record.correct}/${record.total} correct
+        <div class="small">${record.date}</div>
+      </div>
+    `).join("");
+  }
+
+  showPage("history");
+}
+
+function clearHistory() {
+  if (confirm("Delete all quiz records?")) {
+    localStorage.removeItem("englishQuizRecords");
+    showHistory();
+  }
+}
+
+// ==================================================
+// PAGE NAVIGATION
+// ==================================================
+
+function showPage(page) {
+  ["home", "quiz", "breakPage", "result", "history"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function goHome() {
+  showPage("home");
+  updateSavedInfo();
+}
+
+function updateSavedInfo() {
+  const records = JSON.parse(
+    localStorage.getItem("englishQuizRecords") || "[]"
+  );
+
+  if (records.length > 0) {
+    document.getElementById("saved").textContent =
+      "🏆 Best score: " +
+      Math.max(...records.map(r => r.score)) +
+      " points";
+  }
+}
+
+updateSavedInfo();
+
+</script>
+</body>
+</html>
